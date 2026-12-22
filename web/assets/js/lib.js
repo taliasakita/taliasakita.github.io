@@ -112,6 +112,22 @@ export function rupiahShort(n) {
   return 'Rp' + Math.round(n / 1000) + 'rb';
 }
 
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+/** Bulan yang masih berlaku untuk laporan harga: bulan ini dan n-1 bulan sebelumnya. */
+export function recentMonths(now = new Date(), n = 3) {
+  return Array.from({ length: n }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    return { value: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: BULAN[d.getMonth()] + ' ' + d.getFullYear() };
+  });
+}
+
+/** '2026-12' menjadi 'Des 2026'. */
+export function monthShort(v) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(v || ''));
+  return m ? BULAN[Number(m[2]) - 1].slice(0, 3) + ' ' + m[1] : '';
+}
+
 export function priceText(min, max) {
   if (min == null && max == null) return 'Harga belum diisi';
   if (min === max || max == null) return rupiahShort(min);

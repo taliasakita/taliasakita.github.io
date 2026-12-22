@@ -47,7 +47,16 @@
           5,
           15
         ]
-      }
+      },
+      "harga_laporan": [
+        {
+          "terapi": "wicara",
+          "min": 130000,
+          "max": 150000,
+          "laporan": 3,
+          "bulan": "2026-12"
+        }
+      ]
     },
     {
       "id": "TA-DEMO0002",

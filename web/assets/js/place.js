@@ -1,7 +1,7 @@
 import { CONTACT_EMAIL } from './config.js';
 import { fetchPlaces, forgetPlaces, post, deviceId, DEMO } from './api.js';
 import { h, $, safeUrl, showDemoBanner } from './dom.js';
-import { TERAPI, PEMBIAYAAN, JENIS, PROFESI, label, priceText, statusOf, ratingText, waLink, daysAgo, normalizePhone, isVerified } from './lib.js';
+import { TERAPI, PEMBIAYAAN, JENIS, PROFESI, label, priceText, statusOf, ratingText, waLink, daysAgo, normalizePhone, isVerified, recentMonths, monthShort } from './lib.js';
 
 const id = new URLSearchParams(location.search).get('id') || '';
 const SCORES_KEY = 'taliasa:scores';
@@ -137,6 +137,74 @@ function ratingBlock(p) {
       note));
 }
 
+/** Kisaran harga dari laporan orang tua, per terapi. */
+function laporanHarga(p) {
+  const list = p.harga_laporan || [];
+  if (!list.length) return null;
+  return h('dd', {}, h('ul', { class: 'plain' }, list.map((x) =>
+    h('li', {}, h('span', { class: 'mono' }, priceText(x.min, x.max)), ' · ' + label(TERAPI, x.terapi),
+      h('span', { class: 'tiny muted' }, ' · ' + x.laporan + ' laporan, terakhir ' + monthShort(x.bulan))))));
+}
+
+/** Form laporan: hanya pilihan dan angka, tanpa teks bebas. Masuk antrean, tidak langsung mengubah data. */
+function reportBlock(p) {
+  const terapiOpts = (p.terapi.length ? p.terapi : TERAPI.map(([k]) => k));
+  const kind = h('select', { name: 'jenis' },
+    h('option', { value: 'harga' }, 'Harga per sesi'),
+    h('option', { value: 'tidak_ada' }, 'Terapi ini tidak ada di sini'),
+    h('option', { value: 'tutup' }, 'Tempat ini sudah tutup'));
+  const terapi = h('select', { name: 'terapi' }, terapiOpts.map((k) => h('option', { value: k }, label(TERAPI, k))));
+  const harga = h('input', { name: 'harga', type: 'number', inputmode: 'numeric', min: '10000', max: '2000000', step: '1000', placeholder: '140000', required: '' });
+  const bulan = h('select', { name: 'bulan' }, recentMonths().map((m) => h('option', { value: m.value }, m.label)));
+  const bayar = h('select', { name: 'pembiayaan' }, ['mandiri', 'bpjs', 'asuransi'].map((k) => h('option', { value: k }, label(PEMBIAYAAN, k))));
+  const fTerapi = h('label', { class: 'field' }, 'Jenis terapi', terapi);
+  const fHarga = h('label', { class: 'field' }, 'Harga per sesi (Rp)', h('span', { class: 'hint' }, 'Angka saja, tanpa titik. Contoh: 140000'), harga);
+  const fBulan = h('label', { class: 'field' }, 'Kapan', bulan);
+  const fBayar = h('label', { class: 'field' }, 'Cara bayar', bayar);
+  const note = h('p', { class: 'tiny muted', role: 'status', 'aria-live': 'polite' }, 'Tanpa nama atau kontak. Harga tampil setelah ada laporan serupa dari orang tua lain atau dicek tim taliasa.');
+  const submit = h('button', { class: 'btn', type: 'submit' }, 'Kirim laporan');
+
+  function sync() {
+    const k = kind.value;
+    fTerapi.hidden = k === 'tutup';
+    [fHarga, fBulan, fBayar].forEach((el) => { el.hidden = k !== 'harga'; });
+    harga.required = k === 'harga';
+  }
+  kind.addEventListener('change', sync);
+  sync();
+
+  const form = h('form', { class: 'report', novalidate: '' }, h('label', { class: 'field' }, 'Yang ingin dilaporkan', kind), fTerapi, fHarga, fBulan, fBayar, submit, note);
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const k = kind.value;
+    const payload = { klinik_id: p.id, jenis: k, perangkat: deviceId() };
+    if (k !== 'tutup') payload.terapi = terapi.value;
+    if (k === 'harga') {
+      const n = Number(String(harga.value).replace(/\D/g, ''));
+      if (!Number.isInteger(n) || n < 10000 || n > 2000000) { note.textContent = 'Isi harga antara Rp10.000 dan Rp2.000.000.'; harga.focus(); return; }
+      Object.assign(payload, { harga: n, bulan: bulan.value, pembiayaan: bayar.value });
+    }
+    submit.disabled = true;
+    note.textContent = 'Mengirim…';
+    try {
+      const res = await post('report', payload);
+      if (!res.ok) throw new Error(res.error);
+      forgetPlaces();
+      note.textContent = 'Terima kasih. Laporanmu masuk antrean' + (res.updated ? ' dan menggantikan laporanmu sebelumnya' : '') + '.';
+      if (k === 'harga') harga.value = '';
+    } catch (err) {
+      note.textContent = err.message === 'rate_limited' ? 'Terlalu sering. Coba lagi nanti.' : err.message === 'invalid' ? 'Isian belum sesuai. Periksa lagi.' : 'Laporan belum terkirim. Coba lagi.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  return h('section', { 'aria-labelledby': 'lapor-judul' },
+    h('details', { class: 'report-box' },
+      h('summary', { id: 'lapor-judul' }, h('strong', {}, 'Pernah terapi di sini? Bantu perbarui data')),
+      form));
+}
+
 function render(p) {
   document.title = p.nama + ' · taliasa';
   const st = statusOf(p);
@@ -177,8 +245,11 @@ function render(p) {
       h('dl', { class: 'facts' },
         h('dt', {}, 'Terapi'), h('dd', {}, p.terapi.map((k) => label(TERAPI, k)).join(', ') || 'Belum diketahui'),
         h('dt', {}, 'Harga per sesi'), h('dd', { class: 'mono' }, priceText(p.harga_min, p.harga_max)),
+        (p.harga_laporan || []).length ? [h('dt', {}, 'Laporan orang tua'), laporanHarga(p)] : null,
         h('dt', {}, 'Pembiayaan'), h('dd', {}, p.pembiayaan.map((k) => label(PEMBIAYAAN, k)).join(', ') || 'Belum diketahui'),
-        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)));
+        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)),
+
+    reportBlock(p));
 
   $('#detail').replaceChildren(main, contactPanel(p));
 }
