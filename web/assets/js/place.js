@@ -76,9 +76,12 @@ function unverifiedBlock(p) {
 
 function rsBlock(p) {
   const links = (p.sumber_url || []).map(safeUrl).filter(Boolean);
+  const rs = p.verifikasi === 'rs';
   return h('section', { class: 'notice', 'aria-labelledby': 'verif-judul' },
-    h('p', { id: 'verif-judul' }, h('strong', {}, 'Rumah sakit terdaftar di Kemenkes.'),
-      ' taliasa mencocokkan rumah sakit ini dengan data rumah sakit Kementerian Kesehatan. Tenaga kesehatan di rumah sakit wajib memiliki STR dan SIP, tetapi STR tiap terapis tidak kami cek satu per satu. Pastikan layanan terapi anak, harga, dan jadwal langsung ke rumah sakit.'),
+    h('p', { id: 'verif-judul' }, h('strong', {}, rs ? 'Rumah sakit terdaftar di Kemenkes.' : 'Klinik terdaftar di Kemenkes.'),
+      rs
+        ? ' taliasa mencocokkan rumah sakit ini dengan data rumah sakit Kementerian Kesehatan. Tenaga kesehatan di rumah sakit wajib memiliki STR dan SIP, tetapi STR tiap terapis tidak kami cek satu per satu. Pastikan layanan terapi anak, harga, dan jadwal langsung ke rumah sakit.'
+        : ' taliasa mencocokkan klinik ini dengan daftar klinik berizin Kementerian Kesehatan. Tenaga kesehatan di klinik wajib memiliki STR dan SIP, tetapi STR tiap terapis tidak kami cek satu per satu. Pastikan layanan terapi anak, harga, dan jadwal langsung ke klinik.'),
     p.jenis === 'rumah_sakit' && !(p.terapi || []).length
       ? h('p', { class: 'small' }, 'Layanan terapinya belum tercatat di taliasa. Rumah sakit umum biasanya punya poli rehabilitasi medik (fisioterapi, terapi okupasi, terapi wicara), tetapi tidak selalu menerima anak. Tanyakan ke bagian pendaftaran atau poli rehabilitasi medik.')
       : null,
@@ -151,11 +154,11 @@ function render(p) {
       h('p', { class: 'status ' + st.tone }, st.text.split(' · ')[0]),
       h('p', { class: 'small muted' }, st.text.split(' · ')[1] || '')),
 
-    p.verifikasi === 'rs' ? rsBlock(p) : isVerified(p) ? null : unverifiedBlock(p),
+    p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? rsBlock(p) : isVerified(p) ? null : unverifiedBlock(p),
 
     ratingBlock(p),
 
-    !isVerified(p) || p.verifikasi === 'rs' ? null : h('section', { 'aria-labelledby': 'tim-judul' },
+    !isVerified(p) || p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? null : h('section', { 'aria-labelledby': 'tim-judul' },
       h('h2', { class: 'eyebrow', id: 'tim-judul' }, 'Terapis'),
       h('ul', { class: 'list' }, p.terapis.map((t) =>
         h('li', {}, h('span', {}, h('strong', {}, t.nama), h('span', { class: 'muted' }, ' · ' + (PROFESI[t.profesi] || t.profesi))),

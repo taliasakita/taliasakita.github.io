@@ -106,7 +106,7 @@ function placeCard(p) {
       h('h2', {}, h('a', { href: url }, p.nama)),
       h('p', { class: 'small muted' }, meta, ' · ', h('span', { class: 'mono nowrap' }, ratingText(p.skor))),
       isVerified(p)
-        ? h('p', { class: 'verified' }, shield(), h('span', {}, h('strong', {}, 'Terverifikasi'), p.verifikasi === 'rs' ? ' · RS terdaftar di Kemenkes' : ' · STR ' + p.terapis.length + ' terapis dicek'))
+        ? h('p', { class: 'verified' }, shield(), h('span', {}, h('strong', {}, 'Terverifikasi'), p.verifikasi === 'rs' ? ' · RS terdaftar di Kemenkes' : p.verifikasi === 'klinik' ? ' · Klinik terdaftar di Kemenkes' : ' · STR ' + p.terapis.length + ' terapis dicek'))
         : h('p', { class: 'unverified' }, h('strong', {}, 'Belum diverifikasi'), ' · data dari sumber publik'),
       p.terapi.length ? h('p', {}, p.terapi.map((k) => label(TERAPI, k)).join(' · ')) : null,
       !p.pembiayaan.length ? null : h('p', { class: 'tiny muted' }, 'Pembiayaan: ' + p.pembiayaan.map((k) => label(PEMBIAYAAN, k)).join(', '))),
