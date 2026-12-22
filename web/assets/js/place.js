@@ -199,10 +199,27 @@ function reportBlock(p) {
     }
   });
 
-  return h('section', { 'aria-labelledby': 'lapor-judul' },
-    h('details', { class: 'report-box' },
-      h('summary', { id: 'lapor-judul' }, h('strong', {}, 'Pernah terapi di sini? Bantu perbarui data')),
-      form));
+  form.hidden = true;
+  const toggle = h('button', { class: 'btn btn-asa', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'lapor-form' }, 'Bagikan harga');
+  form.id = 'lapor-form';
+  function open(show = true) {
+    form.hidden = !show;
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.hidden = show;
+    if (show) { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); (kind.value === 'harga' ? harga : kind).focus({ preventScroll: true }); }
+  }
+  toggle.addEventListener('click', () => open(true));
+
+  const known = (p.harga_laporan || []).length || p.harga_min != null;
+  const section = h('section', { class: 'report-cta', 'aria-labelledby': 'lapor-judul' },
+    h('h2', { id: 'lapor-judul' }, 'Pernah terapi di sini?'),
+    h('p', {}, known
+      ? 'Bagikan harga per sesi yang kamu bayar supaya kisarannya tetap terbaru untuk orang tua lain.'
+      : 'Harga di tempat ini belum diketahui. Bagikan harga per sesi yang kamu bayar, supaya orang tua lain tahu kisaran biayanya sebelum menghubungi.'),
+    h('p', { class: 'tiny muted' }, 'Tanpa nama atau kontak. Kurang dari satu menit.'),
+    toggle, form);
+  section.open = open;
+  return section;
 }
 
 function render(p) {
@@ -212,6 +229,7 @@ function render(p) {
   const verifiedDays = daysAgo(p.diverifikasi_pada);
   const verified = p.diverifikasi_pada ? new Date(p.diverifikasi_pada).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
+  const report = reportBlock(p);
   const main = h('div', { class: 'detail-main' },
     h('div', {},
       h('p', { class: 'small muted' }, [JENIS[p.jenis] || p.jenis, p.kota].filter(Boolean).join(' · ')),
@@ -223,6 +241,8 @@ function render(p) {
       h('p', { class: 'small muted' }, st.text.split(' · ')[1] || '')),
 
     p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? rsBlock(p) : isVerified(p) ? null : unverifiedBlock(p),
+
+    report,
 
     ratingBlock(p),
 
@@ -244,12 +264,11 @@ function render(p) {
       h('h2', { class: 'eyebrow', id: 'info-judul' }, 'Info'),
       h('dl', { class: 'facts' },
         h('dt', {}, 'Terapi'), h('dd', {}, p.terapi.map((k) => label(TERAPI, k)).join(', ') || 'Belum diketahui'),
-        h('dt', {}, 'Harga per sesi'), h('dd', { class: 'mono' }, priceText(p.harga_min, p.harga_max)),
+        h('dt', {}, 'Harga per sesi'), h('dd', {}, h('span', { class: 'mono' }, priceText(p.harga_min, p.harga_max)),
+          p.harga_min == null && !(p.harga_laporan || []).length ? [' · ', h('button', { type: 'button', class: 'linkish', onclick: () => report.open() }, 'Tahu harganya? Bagikan')] : null),
         (p.harga_laporan || []).length ? [h('dt', {}, 'Laporan orang tua'), laporanHarga(p)] : null,
         h('dt', {}, 'Pembiayaan'), h('dd', {}, p.pembiayaan.map((k) => label(PEMBIAYAAN, k)).join(', ') || 'Belum diketahui'),
-        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)),
-
-    reportBlock(p));
+        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)));
 
   $('#detail').replaceChildren(main, contactPanel(p));
 }
