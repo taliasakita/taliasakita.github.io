@@ -184,4 +184,12 @@ legend { padding: 0; }
 .notice { border-left: 3px solid var(--asa); background: var(--asa-muda); padding: 12px 14px; font-size: 14px; }
 .notice p { margin: 0; }
 .notice p + p { margin-top: 6px; }
-.more { padding: 20px 0; display: grid; gap: 8px; justify-items: start; }
+
+.pager { padding: 24px 0 8px; display: grid; gap: 10px; }
+.pager .pages { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.page-btn { min-width: 40px; min-height: 40px; padding: 0 12px; border: 1px solid var(--abu-garis); background: var(--kertas); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
+.page-btn:hover:not(:disabled) { border-color: var(--tali); }
+.page-btn.is-current { background: var(--tali); border-color: var(--tali); color: #fff; font-weight: 600; }
+.page-btn:disabled { opacity: .4; cursor: default; }
+.page-gap { padding: 0 4px; color: var(--abu-teks); }
+@media (max-width: 520px) { .page-step { flex-basis: calc(50% - 3px); order: 2; } }

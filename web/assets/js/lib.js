@@ -173,6 +173,7 @@ export function waLink(phone, text) {
 export function filtersToQuery(f) {
   const q = new URLSearchParams();
   if (f.q) q.set('q', f.q);
+  if (f.hal > 1) q.set('hal', String(f.hal));
   if (f.terapi?.length) q.set('terapi', f.terapi.join(','));
   if (f.pembiayaan?.length) q.set('biaya', f.pembiayaan.join(','));
   if (f.harga) q.set('harga', f.harga);
@@ -196,7 +197,8 @@ export function queryToFilters(search) {
     baru: q.get('baru') === '1',
     verif: q.get('verif') === '1',
     jarak: JARAK.includes(jarak) ? jarak : null,
-    urut: ['nama', 'jarak', 'harga', 'skor'].includes(q.get('urut')) ? q.get('urut') : 'nama'
+    urut: ['nama', 'jarak', 'harga', 'skor'].includes(q.get('urut')) ? q.get('urut') : 'nama',
+    hal: Math.max(1, Math.min(999, Math.floor(Number(q.get('hal'))) || 1))
   };
 }
 
@@ -230,4 +232,16 @@ export function validateRegistration(d) {
     if (!/^[A-Za-z0-9./\- ]{4,40}$/.test(String(t.no_str || '').trim())) e['terapis.' + i + '.no_str'] = 'Nomor STR belum benar.';
   });
   return e;
+}
+
+/** Nomor halaman yang ditampilkan: pertama, terakhir, dan dua di kiri-kanan halaman aktif. null = celah (…). */
+export function pageNumbers(current, total) {
+  const keep = new Set([1, total]);
+  for (let i = current - 2; i <= current + 2; i++) if (i >= 1 && i <= total) keep.add(i);
+  const out = [];
+  [...keep].sort((a, b) => a - b).forEach((n, i, arr) => {
+    if (i && n - arr[i - 1] > 1) out.push(null);
+    out.push(n);
+  });
+  return out;
 }

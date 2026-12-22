@@ -1,12 +1,12 @@
 import { fetchPlaces, DEMO } from './api.js';
 import { h, $, showDemoBanner } from './dom.js';
 import {
-  TERAPI, PEMBIAYAAN, PEMBIAYAAN_FILTER, HARGA, JARAK, JENIS, label,
+  TERAPI, PEMBIAYAAN, PEMBIAYAAN_FILTER, HARGA, JARAK, JENIS, label, pageNumbers,
   filterPlaces, sortPlaces, isVerified, priceText, kmText, statusOf, ratingText, filtersToQuery, queryToFilters
 } from './lib.js';
 
-const state = { places: [], origin: null, f: queryToFilters(location.search), shown: 0 };
-const PAGE = 30; // kartu per tampilan; data RSUD membuat daftar lebih dari seribu tempat
+const state = { places: [], origin: null, f: queryToFilters(location.search) };
+const PAGE = 20; // kartu per halaman
 
 function syncUrl() {
   const qs = filtersToQuery(state.f);
@@ -18,7 +18,8 @@ function toggleIn(list, key) {
 }
 
 function update(patch) {
-  state.f = { ...state.f, ...patch };
+  // Filter baru selalu mulai dari halaman 1; hanya pager yang mengubah halaman.
+  state.f = { ...state.f, hal: 1, ...patch };
   syncUrl();
   render();
 }
@@ -128,20 +129,30 @@ function render() {
       h('button', { type: 'button', class: 'btn', onclick: resetAll }, 'Hapus semua filter')));
     return;
   }
-  state.shown = PAGE;
-  showPage(list);
+  const pages = Math.ceil(list.length / PAGE);
+  const hal = Math.min(state.f.hal, pages);
+  $('#list').replaceChildren(...list.slice((hal - 1) * PAGE, hal * PAGE).map(placeCard), pager(hal, pages, list.length));
 }
 
-function showPage(list) {
-  const cards = list.slice(0, state.shown).map(placeCard);
-  const rest = list.length - state.shown;
-  if (rest > 0) {
-    cards.push(h('div', { class: 'more' },
-      h('button', { type: 'button', class: 'btn', onclick: () => { state.shown += PAGE; showPage(list); } },
-        'Tampilkan ' + Math.min(PAGE, rest) + ' lagi'),
-      h('p', { class: 'tiny muted' }, 'Masih ada ' + rest + ' tempat. Persempit dengan nama kota atau filter.')));
-  }
-  $('#list').replaceChildren(...cards);
+function goPage(n) {
+  update({ hal: n });
+  const top = $('#hasil');
+  top.scrollIntoView({ block: 'start' });
+  top.focus({ preventScroll: true });
+}
+
+function pager(hal, pages, total) {
+  if (pages < 2) return '';
+  const from = (hal - 1) * PAGE + 1, to = Math.min(hal * PAGE, total);
+  const btn = (n, text, extra = {}) => h('button', { type: 'button', class: 'page-btn', onclick: () => goPage(n), ...extra }, text);
+  return h('nav', { class: 'pager', 'aria-label': 'Halaman hasil' },
+    h('p', { class: 'tiny muted' }, from + '–' + to + ' dari ' + total + ' tempat'),
+    h('div', { class: 'pages' },
+      btn(hal - 1, '‹ Sebelumnya', { disabled: hal === 1, class: 'page-btn page-step' }),
+      ...pageNumbers(hal, pages).map((n) => n === null
+        ? h('span', { class: 'page-gap', 'aria-hidden': 'true' }, '…')
+        : btn(n, String(n), n === hal ? { 'aria-current': 'page', class: 'page-btn is-current' } : { 'aria-label': 'Halaman ' + n })),
+      btn(hal + 1, 'Berikutnya ›', { disabled: hal === pages, class: 'page-btn page-step' })));
 }
 
 /* ---------- Lokasi ---------- */
