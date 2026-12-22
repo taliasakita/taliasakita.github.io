@@ -1,0 +1,355 @@
+{
+  "ok": true,
+  "demo": true,
+  "data": [
+    {
+      "id": "TA-DEMO0001",
+      "nama": "Rumah Tumbuh Cempaka",
+      "jenis": "klinik",
+      "alamat": "Jl. Contoh Cempaka No. 1",
+      "kota": "Tebet, Jakarta Selatan",
+      "maps_url": "https://maps.app.goo.gl/contoh",
+      "lat": -6.2264,
+      "lng": 106.854,
+      "wa": "6281200000001",
+      "jam": "Sen–Sab 08.00–17.00",
+      "terapi": [
+        "wicara",
+        "okupasi",
+        "si"
+      ],
+      "pembiayaan": [
+        "mandiri",
+        "asuransi"
+      ],
+      "harga_min": 225000,
+      "harga_max": 300000,
+      "penerimaan": "ya",
+      "penerimaan_dicek": "2026-12-21T09:00:00Z",
+      "diverifikasi_pada": "2026-12-12T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Dina Pratiwi, A.Md.TW",
+          "profesi": "terapis_wicara"
+        },
+        {
+          "nama": "Rizky Hanafi, S.Tr.OT",
+          "profesi": "okupasi_terapis"
+        }
+      ],
+      "skor": {
+        "count": 23,
+        "avg": 4.5,
+        "dist": [
+          0,
+          1,
+          2,
+          5,
+          15
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0002",
+      "nama": "RS Bunda Kasih, Rehabilitasi Medik",
+      "jenis": "rumah_sakit",
+      "alamat": "Jl. Contoh Pancoran No. 2",
+      "kota": "Pancoran, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.2442,
+      "lng": 106.8433,
+      "wa": "6281200000002",
+      "jam": "Sen–Jum 07.30–15.00",
+      "terapi": [
+        "wicara",
+        "okupasi",
+        "fisio"
+      ],
+      "pembiayaan": [
+        "bpjs",
+        "asuransi",
+        "mandiri"
+      ],
+      "harga_min": 0,
+      "harga_max": 175000,
+      "penerimaan": "tunggu",
+      "penerimaan_dicek": "2026-12-20T09:00:00Z",
+      "diverifikasi_pada": "2026-11-30T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Sari Wulandari, S.Tr.TW",
+          "profesi": "terapis_wicara"
+        },
+        {
+          "nama": "Agus Prasetyo, S.Ft",
+          "profesi": "fisioterapis"
+        }
+      ],
+      "skor": {
+        "count": 58,
+        "avg": 4.1,
+        "dist": [
+          2,
+          3,
+          6,
+          20,
+          27
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0003",
+      "nama": "Pusat Terapi Lentera Anak",
+      "jenis": "klinik",
+      "alamat": "Jl. Contoh Mampang No. 3",
+      "kota": "Mampang Prapatan, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.2416,
+      "lng": 106.823,
+      "wa": "6281200000003",
+      "jam": "Sen–Sab 09.00–18.00",
+      "terapi": [
+        "aba",
+        "wicara",
+        "psikolog"
+      ],
+      "pembiayaan": [
+        "mandiri"
+      ],
+      "harga_min": 350000,
+      "harga_max": 450000,
+      "penerimaan": "ya",
+      "penerimaan_dicek": "2026-11-10T09:00:00Z",
+      "diverifikasi_pada": "2026-10-02T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Nadia Putri, M.Psi., Psikolog",
+          "profesi": "psikolog_klinis"
+        }
+      ],
+      "skor": {
+        "count": 0,
+        "avg": null,
+        "dist": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0004",
+      "nama": "Yayasan Pelita Kecil",
+      "jenis": "yayasan",
+      "alamat": "Jl. Contoh Kalibata No. 4",
+      "kota": "Pancoran, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.257,
+      "lng": 106.853,
+      "wa": "6281200000004",
+      "jam": "Sen–Sab 08.00–14.00",
+      "terapi": [
+        "okupasi",
+        "si",
+        "remedial"
+      ],
+      "pembiayaan": [
+        "subsidi",
+        "mandiri"
+      ],
+      "harga_min": 50000,
+      "harga_max": 120000,
+      "penerimaan": "ya",
+      "penerimaan_dicek": "2026-12-22T02:00:00Z",
+      "diverifikasi_pada": "2026-12-01T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Lukman Hakim, A.Md.OT",
+          "profesi": "okupasi_terapis"
+        }
+      ],
+      "skor": {
+        "count": 9,
+        "avg": 4.8,
+        "dist": [
+          0,
+          0,
+          0,
+          2,
+          7
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0005",
+      "nama": "Fisio Anak Senopati",
+      "jenis": "praktik_mandiri",
+      "alamat": "Jl. Contoh Senopati No. 5",
+      "kota": "Kebayoran Baru, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.2297,
+      "lng": 106.806,
+      "wa": "6281200000005",
+      "jam": "Sen–Jum 10.00–19.00",
+      "terapi": [
+        "fisio",
+        "si"
+      ],
+      "pembiayaan": [
+        "asuransi",
+        "mandiri"
+      ],
+      "harga_min": 275000,
+      "harga_max": 325000,
+      "penerimaan": "tidak",
+      "penerimaan_dicek": "2026-12-19T09:00:00Z",
+      "diverifikasi_pada": "2026-11-20T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Bimo Santoso, S.Ft",
+          "profesi": "fisioterapis"
+        }
+      ],
+      "skor": {
+        "count": 14,
+        "avg": 3.9,
+        "dist": [
+          1,
+          1,
+          2,
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0006",
+      "nama": "Ruang Teduh Psikologi Anak",
+      "jenis": "praktik_mandiri",
+      "alamat": "Jl. Contoh Cilandak No. 6",
+      "kota": "Cilandak, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.2885,
+      "lng": 106.799,
+      "wa": "6281200000006",
+      "jam": "Sel–Sab 09.00–17.00",
+      "terapi": [
+        "psikolog",
+        "aba",
+        "wicara"
+      ],
+      "pembiayaan": [
+        "mandiri",
+        "asuransi"
+      ],
+      "harga_min": 300000,
+      "harga_max": 500000,
+      "penerimaan": "ya",
+      "penerimaan_dicek": "2026-12-19T09:00:00Z",
+      "diverifikasi_pada": "2026-12-05T03:00:00Z",
+      "terapis": [
+        {
+          "nama": "Rani Kusuma, M.Psi., Psikolog",
+          "profesi": "psikolog_klinis"
+        }
+      ],
+      "skor": {
+        "count": 31,
+        "avg": 4.6,
+        "dist": [
+          0,
+          1,
+          2,
+          7,
+          21
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0007",
+      "terverifikasi": false,
+      "nama": "Pusat Tumbuh Kembang Contoh",
+      "jenis": "klinik",
+      "alamat": "Jl. Contoh Raya No. 7",
+      "kota": "Pasar Minggu, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.2836,
+      "lng": 106.8441,
+      "wa": "",
+      "telepon": "(021) 000-0007",
+      "website": "",
+      "sumber_url": [
+        "https://example.com/contoh-sumber"
+      ],
+      "jam": "",
+      "terapi": [
+        "wicara",
+        "okupasi"
+      ],
+      "pembiayaan": [],
+      "harga_min": null,
+      "harga_max": null,
+      "penerimaan": "",
+      "penerimaan_dicek": null,
+      "diverifikasi_pada": null,
+      "terapis": [],
+      "skor": {
+        "count": 0,
+        "avg": null,
+        "dist": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "TA-DEMO0008",
+      "terverifikasi": true,
+      "nama": "RS Contoh Sejahtera, Tumbuh Kembang",
+      "jenis": "rumah_sakit",
+      "alamat": "Jl. Contoh Sehat No. 8",
+      "kota": "Kebayoran Lama, Jakarta Selatan",
+      "maps_url": "",
+      "lat": -6.245,
+      "lng": 106.78,
+      "wa": "",
+      "telepon": "(021) 000-0007",
+      "website": "",
+      "sumber_url": [
+        "https://example.com/contoh-kemenkes"
+      ],
+      "jam": "",
+      "terapi": [
+        "wicara",
+        "fisio",
+        "okupasi"
+      ],
+      "pembiayaan": [
+        "bpjs"
+      ],
+      "harga_min": null,
+      "harga_max": null,
+      "penerimaan": "",
+      "penerimaan_dicek": null,
+      "diverifikasi_pada": null,
+      "terapis": [],
+      "skor": {
+        "count": 0,
+        "avg": null,
+        "dist": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "verifikasi": "rs"
+    }
+  ]
+}

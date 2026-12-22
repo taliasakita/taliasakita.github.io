@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>taliasa · Cari tempat terapi anak berkebutuhan khusus</title>
+<meta name="description" content="Cari tempat terapi wicara, okupasi, fisioterapi, dan lainnya untuk anak berkebutuhan khusus. Terapis dicek STR-nya.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#3D4852">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="assets/js/search.js"></script>
+</head>
+<body>
+<a class="skip" href="#hasil">Langsung ke hasil</a>
+<div id="demo-banner" class="demo-banner" hidden><div class="wrap">Mode contoh: data di halaman ini fiktif. Isi <span class="mono">API_URL</span> di config.js untuk memakai data asli.</div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="taliasa, beranda">
+      <svg width="40" height="20" viewBox="0 0 64 32" aria-hidden="true"><path d="M3 24 H22 C34 24 36 6 28 6 C20 6 22 24 34 24 H49" fill="none" stroke="#3D4852" stroke-width="4" stroke-linecap="round"/><circle cx="57.5" cy="24" r="5.5" fill="#F28C6B"/></svg>
+      <span class="brand-word"><b>tali</b>asa</span>
+    </a>
+    <nav class="site-nav" aria-label="Utama"><a href="daftar.html">Daftarkan tempat praktik</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="search-bar" id="search-form" role="search">
+    <label class="field" for="q">Cari nama, kecamatan, atau kota
+      <input class="input" id="q" name="q" type="search" autocomplete="off" placeholder="Contoh: Tebet">
+    </label>
+    <button class="btn" type="button" id="locate">Pakai lokasi saya</button>
+    <button class="btn btn-primary" type="submit">Cari</button>
+  </form>
+  <p id="locate-msg" class="tiny muted" role="status" aria-live="polite"></p>
+
+  <div class="layout">
+    <details class="filters" id="filters" open>
+      <summary>Filter <span id="filter-count" class="count"></span></summary>
+      <div class="filters-body">
+        <fieldset id="jarak-set" hidden>
+          <legend class="eyebrow">Jarak maksimal</legend>
+          <div class="segmented" id="jarak"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Jenis terapi</legend>
+          <div id="terapi"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Pembiayaan</legend>
+          <div id="pembiayaan"></div>
+          <p class="tiny muted mt6">BPJS butuh rujukan dari puskesmas atau faskes 1.</p>
+        </fieldset>
+        <fieldset>
+          <legend class="eyebrow">Harga per sesi</legend>
+          <div id="harga"></div>
+        </fieldset>
+        <fieldset class="note-box">
+          <legend class="eyebrow legend-full">Ketersediaan</legend>
+          <label class="check"><input type="checkbox" id="baru"> Hanya yang sedang menerima pasien baru</label>
+          <label class="check"><input type="checkbox" id="verif"> Hanya yang terverifikasi</label>
+          <p class="tiny muted mt6">Status diisi oleh klinik dan ditampilkan bersama kapan terakhir dicek. Jadwal terapi ditentukan klinik setelah asesmen awal.</p>
+        </fieldset>
+      </div>
+    </details>
+
+    <section class="results" id="hasil" aria-labelledby="hasil-judul" tabindex="-1">
+      <div class="results-head">
+        <h1 id="hasil-judul" aria-live="polite">Memuat…</h1>
+        <label class="small muted sort">Urutkan
+          <select class="select select-inline" id="urut">
+            <option value="nama">Nama</option>
+            <option value="jarak">Terdekat</option>
+            <option value="harga">Harga terendah</option>
+            <option value="skor">Skor tertinggi</option>
+          </select>
+        </label>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">taliasa menghubungkan keluarga dengan tempat terapi. Kami tidak ikut dalam percakapan dan tidak memungut biaya. Tempat berlabel “Terverifikasi” sudah dicek STR terapisnya di SATUSEHAT SDMK, atau untuk rumah sakit, terdaftar di data Kemenkes. Tempat “Belum diverifikasi” diambil dari sumber publik dan belum dicek.</div>
+</footer>
+</body>
+</html>

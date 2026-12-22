@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftarkan tempat praktik · taliasa</title>
+<meta name="description" content="Daftarkan klinik, praktik mandiri, atau yayasan terapi anak. Cukup profil dan minimal 1 terapis dengan STR.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#3D4852">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="module" src="assets/js/register.js"></script>
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke form</a>
+<div id="demo-banner" class="demo-banner" hidden><div class="wrap">Mode contoh: form tidak benar-benar dikirim.</div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="taliasa, beranda">
+      <svg width="40" height="20" viewBox="0 0 64 32" aria-hidden="true"><path d="M3 24 H22 C34 24 36 6 28 6 C20 6 22 24 34 24 H49" fill="none" stroke="#3D4852" stroke-width="4" stroke-linecap="round"/><circle cx="57.5" cy="24" r="5.5" fill="#F28C6B"/></svg>
+      <span class="brand-word"><b>tali</b>asa</span>
+    </a>
+    <nav class="site-nav" aria-label="Utama"><a href="./">Cari tempat terapi</a></nav>
+  </div>
+</header>
+
+<main class="wrap form-wrap" id="isi" tabindex="-1">
+  <form class="form" id="form" novalidate>
+    <div>
+      <h1>Daftarkan tempat praktik</h1>
+      <p class="muted mt6">Klinik, praktik mandiri, atau yayasan. Cukup profil dan minimal 1 terapis dengan STR. Profil tampil setelah STR dicek, biasanya 2–5 hari kerja.</p>
+    </div>
+
+    <div class="notice" id="klaim" hidden>
+      <p><strong>Mengklaim data publik <span class="mono"></span>.</strong> Isi data yang benar di bawah. Setelah STR terapis dicek, profil ini menggantikan data lama dan berlabel Terverifikasi.</p>
+    </div>
+
+    <div class="form-error" id="form-error" role="alert" tabindex="-1" hidden></div>
+
+    <section aria-labelledby="s1">
+      <h2 class="eyebrow" id="s1">1 · Profil tempat praktik</h2>
+      <div class="grid">
+        <label class="field">Nama tempat praktik
+          <input class="input" name="nama" maxlength="120" required autocomplete="organization">
+        </label>
+        <label class="field">Jenis
+          <select class="select" name="jenis" required>
+            <option value="klinik">Klinik</option>
+            <option value="praktik_mandiri">Praktik mandiri</option>
+            <option value="yayasan">Yayasan</option>
+            <option value="rumah_sakit">Rumah sakit</option>
+          </select>
+        </label>
+        <label class="field full">Alamat lengkap
+          <input class="input" name="alamat" maxlength="300" required autocomplete="street-address">
+        </label>
+        <label class="field">Kecamatan dan kota <span class="hint">Contoh: Tebet, Jakarta Selatan</span>
+          <input class="input" name="kota" maxlength="80" required>
+        </label>
+        <label class="field">Link Google Maps <span class="hint">Opsional. Dari tombol Bagikan di Google Maps.</span>
+          <input class="input" name="maps_url" type="url" inputmode="url" placeholder="https://maps.app.goo.gl/…">
+        </label>
+        <label class="field">Nomor WhatsApp <span class="hint">Tampil di profil untuk dihubungi orang tua.</span>
+          <input class="input" name="wa" type="tel" inputmode="tel" required autocomplete="tel" placeholder="08…">
+        </label>
+        <label class="field">Email <span class="hint">Untuk hasil verifikasi. Tidak tampil di profil.</span>
+          <input class="input" name="email" type="email" required autocomplete="email">
+        </label>
+        <label class="field">Jam buka <span class="hint">Opsional</span>
+          <input class="input" name="jam" maxlength="120" placeholder="Sen–Sab 08.00–17.00">
+        </label>
+        <label class="field">Menerima pasien baru?
+          <select class="select" name="penerimaan" required>
+            <option value="ya">Ya</option>
+            <option value="tunggu">Daftar tunggu</option>
+            <option value="tidak">Tidak untuk sementara</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid">
+        <fieldset id="f-terapi">
+          <legend class="field">Jenis terapi</legend>
+          <div id="terapi"></div>
+        </fieldset>
+        <div>
+          <fieldset id="f-pembiayaan">
+            <legend class="field">Pembiayaan</legend>
+            <div id="pembiayaan"></div>
+          </fieldset>
+          <div class="grid mt6" id="f-harga">
+            <label class="field">Harga terendah per sesi (Rp)
+              <input class="input mono" name="harga_min" inputmode="numeric" required placeholder="150000">
+            </label>
+            <label class="field">Harga tertinggi per sesi (Rp)
+              <input class="input mono" name="harga_max" inputmode="numeric" required placeholder="300000">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="s2">
+      <div class="results-head">
+        <h2 class="eyebrow" id="s2">2 · Terapis</h2>
+        <span class="tiny muted" id="terapis-count"></span>
+      </div>
+      <div id="terapis-list"></div>
+      <button class="btn" type="button" id="add">+ Tambah terapis</button>
+    </section>
+
+    <section aria-labelledby="s3">
+      <h2 class="sr-only" id="s3">Kirim</h2>
+      <div class="hp" aria-hidden="true">
+        <label>Jangan diisi <input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <label class="consent">
+        <input type="checkbox" name="setuju" required>
+        <span>Data ini benar. taliasa akan mencocokkan STR di SATUSEHAT SDMK dan bisa menurunkan profil bila ditemukan data palsu.</span>
+      </label>
+      <div>
+        <button class="btn btn-primary" type="submit" id="submit">Kirim pendaftaran</button>
+      </div>
+    </section>
+  </form>
+
+  <div class="state" id="done" hidden tabindex="-1">
+    <p class="mono tiny muted" id="done-id"></p>
+    <h1>Pendaftaran terkirim</h1>
+    <p>Salinan sudah dikirim ke email kamu. Tim taliasa akan mencocokkan STR di SATUSEHAT SDMK, lalu mengirim hasilnya ke email yang sama dalam 2–5 hari kerja.</p>
+    <a class="btn" href="./">Ke halaman pencarian</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Nomor STR dan email hanya dipakai tim verifikasi dan tidak tampil di profil.</div>
+</footer>
+</body>
+</html>
