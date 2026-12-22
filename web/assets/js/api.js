@@ -1,4 +1,5 @@
 import { API_URL } from './config.js';
+import { withMandiri } from './lib.js';
 
 export const DEMO = !API_URL;
 const CACHE_KEY = 'taliasa:list';
@@ -17,6 +18,7 @@ export async function fetchPlaces({ fresh = false } = {}) {
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const body = await res.json();
   if (!body.ok) throw new Error(body.error || 'Gagal memuat data');
+  body.data = body.data.map((p) => ({ ...p, pembiayaan: withMandiri(p.pembiayaan) }));
   try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: body.data })); } catch { /* penuh */ }
   return body.data;
 }

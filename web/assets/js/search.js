@@ -1,7 +1,7 @@
 import { fetchPlaces, DEMO } from './api.js';
 import { h, $, showDemoBanner } from './dom.js';
 import {
-  TERAPI, PEMBIAYAAN, HARGA, JARAK, JENIS, label,
+  TERAPI, PEMBIAYAAN, PEMBIAYAAN_FILTER, HARGA, JARAK, JENIS, label,
   filterPlaces, sortPlaces, isVerified, priceText, kmText, statusOf, ratingText, filtersToQuery, queryToFilters
 } from './lib.js';
 
@@ -37,7 +37,7 @@ function renderFilters() {
       h('span', {}, l), ' ',
       h('span', { class: 'count', 'aria-label': countFor('terapi', k, 'terapi') + ' tempat' }, String(countFor('terapi', k, 'terapi'))))));
 
-  $('#pembiayaan').replaceChildren(...PEMBIAYAAN.map(([k, l]) =>
+  $('#pembiayaan').replaceChildren(...PEMBIAYAAN_FILTER.map(([k, l]) =>
     h('label', { class: 'check' },
       h('input', { type: 'checkbox', checked: f.pembiayaan.includes(k), onchange: () => update({ pembiayaan: toggleIn(f.pembiayaan, k) }) }),
       h('span', {}, l), ' ',

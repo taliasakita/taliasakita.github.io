@@ -15,7 +15,7 @@ function messageFor(p, topic) {
   return {
     asesmen: intro + 'Anak saya usia [USIA]. Apakah masih menerima pasien baru, dan kapan jadwal asesmen awal yang tersedia?',
     terapi: intro + 'Anak saya usia [USIA] dan butuh ' + (label(TERAPI, p.terapi[0]) || 'terapi').toLowerCase() + '. Apakah masih ada kuota setelah asesmen?',
-    biaya: intro + 'Berapa biaya asesmen dan terapi' + (p.pembiayaan.length ? ', dan apakah bisa memakai ' + label(PEMBIAYAAN, p.pembiayaan[0]).toLowerCase() : '') + '?'
+    biaya: intro + 'Berapa biaya asesmen dan terapi' + (p.pembiayaan.some((k) => k !== 'mandiri') ? ', dan apakah bisa memakai ' + label(PEMBIAYAAN, p.pembiayaan.find((k) => k !== 'mandiri')).toLowerCase() : '') + '?'
   }[topic];
 }
 

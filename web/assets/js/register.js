@@ -1,6 +1,6 @@
 import { post, DEMO } from './api.js';
 import { h, $, $$, showDemoBanner } from './dom.js';
-import { TERAPI, PEMBIAYAAN, PROFESI, validateRegistration } from './lib.js';
+import { TERAPI, PEMBIAYAAN, PROFESI, validateRegistration, withMandiri } from './lib.js';
 
 const KLAIM = (new URLSearchParams(location.search).get('klaim') || '').toUpperCase();
 const KLAIM_ID = /^TA-[A-Z0-9-]{1,16}$/.test(KLAIM) ? KLAIM : '';
@@ -50,7 +50,7 @@ function collect(form) {
     klaim_id: KLAIM_ID,
     nama: v('nama'), jenis: v('jenis'), alamat: v('alamat'), kota: v('kota'), maps_url: v('maps_url'),
     wa: v('wa'), email: v('email'), jam: v('jam'), penerimaan: v('penerimaan'),
-    terapi: fd.getAll('terapi'), pembiayaan: fd.getAll('pembiayaan'),
+    terapi: fd.getAll('terapi'), pembiayaan: withMandiri(fd.getAll('pembiayaan')),
     harga_min: money('harga_min'), harga_max: money('harga_max'),
     terapis: $$('#terapis-list .therapist').map((row) => ({
       nama: row.querySelector('[name=nama]').value.trim(),
@@ -151,6 +151,11 @@ function init() {
   }
   checkboxes($('#terapi'), 'terapi', TERAPI);
   checkboxes($('#pembiayaan'), 'pembiayaan', PEMBIAYAAN);
+  // Bayar sendiri selalu diterima: tercentang dan tidak bisa dilepas.
+  const mandiri = $('#pembiayaan input[value=mandiri]');
+  mandiri.checked = true;
+  mandiri.disabled = true;
+  mandiri.parentElement.append(' (selalu)');
   $('#terapis-list').append(therapistRow());
   syncRows();
   $('#add').addEventListener('click', () => {

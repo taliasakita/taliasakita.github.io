@@ -17,6 +17,12 @@ export const PEMBIAYAAN = [
   ['subsidi', 'Subsidi / yayasan']
 ];
 
+/** Semua tempat menerima bayar sendiri, jadi opsi ini tidak dipakai sebagai filter. */
+export const PEMBIAYAAN_FILTER = PEMBIAYAAN.filter(([k]) => k !== 'mandiri');
+
+/** Pastikan 'mandiri' selalu ada, di urutan terakhir. */
+export const withMandiri = (list) => [...(list || []).filter((k) => k !== 'mandiri'), 'mandiri'];
+
 export const HARGA = [
   ['', 'Semua harga', 0, Infinity],
   ['low', '≤ Rp150rb', 0, 150000],
