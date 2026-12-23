@@ -236,30 +236,6 @@ function render(p) {
       h('h1', {}, p.nama),
       h('p', { class: 'small muted mt6' }, p.alamat, maps ? ' · ' : '', maps ? h('a', { href: maps, target: '_blank', rel: 'noopener' }, 'Buka di Google Maps') : null)),
 
-    h('div', { class: 'status-box' },
-      h('p', { class: 'status ' + st.tone }, st.text.split(' · ')[0]),
-      h('p', { class: 'small muted' }, st.text.split(' · ')[1] || '')),
-
-    p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? rsBlock(p) : isVerified(p) ? null : unverifiedBlock(p),
-
-    report,
-
-    ratingBlock(p),
-
-    !isVerified(p) || p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? null : h('section', { 'aria-labelledby': 'tim-judul' },
-      h('h2', { class: 'eyebrow', id: 'tim-judul' }, 'Terapis'),
-      h('ul', { class: 'list' }, p.terapis.map((t) =>
-        h('li', {}, h('span', {}, h('strong', {}, t.nama), h('span', { class: 'muted' }, ' · ' + (PROFESI[t.profesi] || t.profesi))),
-          h('span', { class: 'small' }, 'STR dicek')))),
-      h('p', { class: 'tiny muted mt6' }, 'Diverifikasi taliasa ' + verified + (verifiedDays != null && verifiedDays > 365 ? ' (lebih dari setahun lalu)' : '') + '.')),
-
-    h('section', { 'aria-labelledby': 'mulai-judul' },
-      h('h2', { class: 'eyebrow', id: 'mulai-judul' }, 'Cara mulai'),
-      h('ol', { class: 'steps' },
-        h('li', {}, h('span', { class: 'mono tiny muted' }, '01'), h('strong', {}, 'Hubungi tempat ini'), h('span', { class: 'small muted' }, 'Tanyakan jadwal asesmen awal.')),
-        h('li', {}, h('span', { class: 'mono tiny muted' }, '02'), h('strong', {}, 'Asesmen awal'), h('span', { class: 'small muted' }, 'Terapis menilai kebutuhan anak.')),
-        h('li', {}, h('span', { class: 'mono tiny muted' }, '03'), h('strong', {}, 'Jadwal terapi'), h('span', { class: 'small muted' }, 'Disusun tempat terapi setelah asesmen.')))),
-
     h('section', { 'aria-labelledby': 'info-judul' },
       h('h2', { class: 'eyebrow', id: 'info-judul' }, 'Info'),
       h('dl', { class: 'facts' },
@@ -268,7 +244,24 @@ function render(p) {
           p.harga_min == null && !(p.harga_laporan || []).length ? [' · ', h('button', { type: 'button', class: 'linkish', onclick: () => report.open() }, 'Tahu harganya? Bagikan')] : null),
         (p.harga_laporan || []).length ? [h('dt', {}, 'Laporan orang tua'), laporanHarga(p)] : null,
         h('dt', {}, 'Pembiayaan'), h('dd', {}, p.pembiayaan.map((k) => label(PEMBIAYAAN, k)).join(', ') || 'Belum diketahui'),
-        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)));
+        p.jam ? [h('dt', {}, 'Jam buka'), h('dd', {}, p.jam)] : null)),
+
+    p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? rsBlock(p) : isVerified(p) ? null : unverifiedBlock(p),
+
+    report,
+
+    h('div', { class: 'status-box' },
+      h('p', { class: 'status ' + st.tone }, st.text.split(' · ')[0]),
+      h('p', { class: 'small muted' }, st.text.split(' · ')[1] || '')),
+
+    ratingBlock(p),
+
+    !isVerified(p) || p.verifikasi === 'rs' || p.verifikasi === 'klinik' ? null : h('section', { class: 'team', 'aria-labelledby': 'tim-judul' },
+      h('h2', { class: 'eyebrow', id: 'tim-judul' }, 'Terapis'),
+      h('ul', { class: 'list' }, p.terapis.map((t) =>
+        h('li', {}, h('span', {}, h('strong', {}, t.nama), h('span', { class: 'muted' }, ' · ' + (PROFESI[t.profesi] || t.profesi))),
+          h('span', { class: 'small' }, 'STR dicek')))),
+      h('p', { class: 'tiny muted mt6' }, 'Diverifikasi taliasa ' + verified + (verifiedDays != null && verifiedDays > 365 ? ' (lebih dari setahun lalu)' : '') + '.')));
 
   $('#detail').replaceChildren(main, contactPanel(p));
 }

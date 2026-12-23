@@ -207,3 +207,10 @@ legend { padding: 0; }
 .btn-asa { background: var(--asa); border-color: var(--asa); color: var(--tinta); font-weight: 600; }
 .btn-asa:hover { background: #E97A57; border-color: #E97A57; color: var(--tinta); }
 .linkish { border: 0; background: none; padding: 0; font: inherit; color: var(--tali); text-decoration: underline; cursor: pointer; }
+/* Detail di layar sempit: kontak disisipkan setelah status penerimaan, sebelum skor. */
+@media (max-width: 919px) {
+  .detail { flex-direction: column; align-items: stretch; gap: 32px; }
+  .detail-main { display: contents; }
+  .detail-main > .rating, .detail-main > .team { order: 2; }
+  .detail > .contact { order: 1; position: static; }
+}
